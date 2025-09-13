@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Perdão — Amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #08050f; /* fundo ainda mais escuro */
+    --accent: #ff6b8a;
+    --text-color: #f5e6eb;
+    --heart-gradient: linear-gradient(45deg, #ff9aa2, #ff6b8a);
+    --font-main: 'Inter', sans-serif;
+    --font-cursive: 'Great Vibes', cursive;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    height:100vh;
+    background: var(--bg-dark);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    text-align:center;
+  }
+
+  /* Fundo animado */
+  #background {
+    position:fixed;
+    inset:0;
+    background: radial-gradient(circle, #0c091a, var(--bg-dark));
+    overflow:hidden;
+    z-index:-1;
+  }
+
+  .particle {
+    position:absolute;
+    border-radius:50%;
+    background: var(--accent);
+    opacity:0.2;
+    animation: float 12s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(1); }
+    100% { transform: translateY(-20vh) scale(1.5); }
+  }
+
+  .container {
+    background: rgba(20, 10, 30, 0.6);
+    padding:3rem;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    max-width:700px;
+    width:90%;
+  }
+
+  h1 {
+    font-family: var(--font-cursive);
+    font-size:4rem;
+    color: var(--accent);
+    margin-bottom:1rem;
+  }
+
+  p {
+    font-size:1.5rem;
+    margin-bottom:1.5rem;
+  }
+
+  .heart {
+    font-size:5rem;
+    cursor:pointer;
+    transition: transform 0.3s ease;
+    display:inline-block;
+    color: var(--accent);
+  }
+
+  .heart:hover {
+    transform: scale(1.3);
+  }
+
+  .message {
+    display:none;
+    margin-top:2rem;
+    font-size:2rem;
+    font-family: var(--font-cursive);
+    line-height:1.4;
+  }
+
+  .show { display:block; }
+
+  @media(max-width:480px){
+    h1 { font-size:3rem; }
+    p { font-size:1.2rem; }
+    .heart { font-size:4rem; }
+    .message { font-size:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="background"></div>
+
+<div class="container">
+  <h1>me desculpa</h1>
+  <p>toca no coração</p>
+  <div class="heart" id="heart">❤️</div>
+  <p id="message" class="message">Me perdoa pelas minhas atitudes inexplicaveis, prometo mudar e por uma segunda chance eu seria o melhor namorado possivel pra uma namorada incrivel, eu te amo demais pra te deixar ir.<br>volta pra mim, isadora </p>
+</div>
+
+<audio id="bg-music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-lovely.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Fundo animado
+  const bg = document.getElementById('background');
+  const particlesCount = 40;
+  for(let i=0;i<particlesCount;i++){
+    const div = document.createElement('div');
+    div.className='particle';
+    const size = 10 + Math.random()*20;
+    div.style.width = div.style.height = size+'px';
+    div.style.left = Math.random()*100+'%';
+    div.style.animationDuration = 5 + Math.random()*7+'s';
+    div.style.animationDelay = Math.random()*5+'s';
+    bg.appendChild(div);
+  }
+
+  // Elementos
+  const heart = document.getElementById('heart');
+  const message = document.getElementById('message');
+  const audio = document.getElementById('bg-music');
+
+  function playMusic() { audio.play(); }
+
+  heart.addEventListener('click', () => {
+    message.classList.toggle('show');
+    playMusic();
+  });
+</script>
+
+</body>
+</html>
